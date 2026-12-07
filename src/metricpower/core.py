@@ -430,9 +430,9 @@ def small_n_note(n: int) -> str:
     return (f"n = {n} is below {SMALL_N}: the sample-size formula rests on a large-sample (normal or t) "
             "approximation that has not converged at this size for bounded or skewed metrics, so the "
             "achieved type I error can exceed the nominal level and the achieved power can fall short "
-            "of the target (operating-characteristics simulation, Table S4). The variance itself is "
+            "of the target (operating-characteristics simulation, Table S2b). The variance itself is "
             "unaffected; interpret n as a lower bound. With pilot per-case scores, n_calibrated() replaces "
-            "the approximation by exact calibration (Appendix S2.8)")
+            "the approximation by finite-sample calibration (Appendix S2.8)")
 
 
 def n_for_power_t(V_alt: float, delta: float, alpha: float = 0.05, power: float = 0.80,
@@ -841,9 +841,9 @@ def power_calibrated(x, n: int, delta: float, alpha: float = 0.05, two_sided: bo
 def n_calibrated(x, delta: float, alpha: float = 0.05, power: float = 0.80, two_sided: bool = True,
                  deff: float = 1.0, reps: int = 10000, seed: Optional[int] = None,
                  n_max: Optional[int] = None) -> dict:
-    """Exact (simulation-calibrated) sample size for a per-case mean from pilot scores.
+    """Finite-sample (simulation-calibrated) sample size for a per-case mean from pilot scores.
 
-    This is the a priori counterpart of the exact calibration in Appendix S2.8: the pilot scores stand
+    This is the a priori counterpart of the finite-sample calibration in Appendix S2.8: the pilot scores stand
     in for the data-generating model, so the result needs the distribution of the per-case scores, not
     only their variance.  Starting from the noncentral-t n (n_for_power_t with V = var(x)), the smallest
     n whose calibrated power (power_calibrated) reaches the target is found by stepping; the search is
@@ -852,7 +852,7 @@ def n_calibrated(x, delta: float, alpha: float = 0.05, power: float = 0.80, two_
 
     The per-case metrics for which the formula n fell below 30 in the manuscript (BERTScore, SSIM, per-case
     Dice and NSD, Jaro) are exactly the cases this is for: there the t approximation has not converged for
-    a bounded, skewed score, and the calibrated n exceeded the formula n by up to 24% (Table S4b)."""
+    a bounded, skewed score, and the calibrated n exceeded the formula n by up to 24% (Table S2b)."""
     x = np.asarray(x, dtype=float).ravel()
     if x.size < 2:
         raise ValueError("x needs at least two pilot scores")

@@ -190,16 +190,16 @@ implemented variance and checks the empirical type I error and power at the n th
   corrected estimate (`entropy_miller_madow`, `conditional_entropy_miller_madow`); the simulation does the
   same (`test = "z+MM"`). The correction recovers about two-thirds of the shortfall (entropy 0.73 → 0.78);
   the rest is the V₀ > V₁ effect above and is recovered by the score n (0.80).
-- **n below 30 is flagged, and can be calibrated exactly from pilot scores.** For BERTScore, SSIM, per-case
+- **n below 30 is flagged, and can be calibrated from pilot scores.** For BERTScore, SSIM, per-case
   Dice and NSD and Jaro the calculated n was 8–27; Var = σ²/n was exact there, but the t approximation had
   not converged for a bounded, skewed metric (power 0.74–0.78 at the calculated n). Every result with n < 30
   carries a note (`small_n_note`; `small_n_warn()` in R) that the n is a floor. When pilot per-case scores
   are available, `n_calibrated(x, delta)` (R and Python; `exact=True` in `n_for_power_group_b` /
   `n_for_power_percase`; the "pilot per-case scores" box in the app) resamples them as the data-generating
   model, calibrates the t critical value so that the type I error is α by construction, and returns the
-  smallest n whose simulated power reaches the target — the a priori form of the exact calibration in the
-  validation (`validation/exact_oc.R`, Table S4b). On the Table S6 models it reproduces the exact n there
-  within Monte Carlo error (SSIM 17 → 19–21, per-case Dice 16–17 → 19–20, BERTScore 8 → 9, Jaro 27 → 29).
+  smallest n whose simulated power reaches the target — the a priori form of the finite-sample calibration
+  in the validation (`validation/exact_oc.R`, Table S2b). On the Table S4 models it reproduces the calibrated
+  n there within Monte Carlo error (SSIM 17 → 19–21, per-case Dice 16–17 → 19–20, BERTScore 8 → 9, Jaro 27 → 29).
   This is still a priori planning: the pilot replaces an assumed distribution, nothing is estimated from
   the study itself.
 

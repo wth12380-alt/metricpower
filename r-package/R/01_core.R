@@ -423,8 +423,8 @@ small_n_warn <- function(n, metric = NULL) {
       "or t) approximation that has not converged at this size for bounded or skewed ",
       "metrics, so the achieved type I error can exceed the nominal level and the ",
       "achieved power can fall short of the target (operating-characteristics ",
-      "simulation, Table S4). The variance itself is unaffected; interpret n as a lower bound. ",
-      "With pilot per-case scores, n_calibrated() replaces the approximation by exact calibration."),
+      "simulation, Table S2b). The variance itself is unaffected; interpret n as a lower bound. ",
+      "With pilot per-case scores, n_calibrated() replaces the approximation by finite-sample calibration."),
       if (is.null(metric)) "" else paste0(metric, ": "), n, SMALL_N), call. = FALSE)
   }
   invisible(small)
@@ -499,7 +499,7 @@ power_calibrated <- function(x, n, delta, alpha = 0.05, two_sided = TRUE,
 #' power reaches the target is found by stepping. This is what to use when the
 #' formula n is below about 30 for a bounded or skewed score (BERTScore, SSIM,
 #' per-case Dice and NSD, Jaro in the manuscript): there the calibrated n exceeded
-#' the formula n by up to 24% (Table S4b).
+#' the formula n by up to 24% (Table S2b).
 #' @param x pilot per-case scores
 #' @param delta difference to detect on the mean scale (H1 mean minus H0 mean)
 #' @param reps simulated studies per candidate n

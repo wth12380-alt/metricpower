@@ -495,7 +495,7 @@ n_for_power_l3 <- function(metric, ..., delta = NULL, alpha = 0.05,
     message(sprintf(paste0(
       "%s: analyse with the Miller-Madow corrected estimate (plug-in + %.4f at n = %d, i.e. ",
       "%s). The plug-in estimate is biased toward the null by about %.4f (%.0f%% of delta = %.4f), ",
-      "which lowers the achieved power below the target if left uncorrected (Table S4)."),
+      "which lowers the achieved power below the target if left uncorrected (Table S2b)."),
       metric, -bias_n, n,
       if (metric == "entropy") "(k - 1) / (2n)" else "k_x (k_y - 1) / (2n)",
       bias_n, 100 * abs(bias_n) / abs(delta), delta))

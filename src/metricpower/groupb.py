@@ -135,7 +135,7 @@ def _add_miller_madow_note(res: Result, bias_plugin: float, delta: float, symbol
     res.notes.append(f"analyse with the Miller–Madow corrected estimate ({symbol}_hat {(-bias_n):+.4f} at n = {res.n}): "
                      f"the plug-in estimate is biased toward the null by about {bias_n:+.4f} "
                      f"({100 * abs(bias_n) / abs(delta):.0f}% of delta = {delta:.4f}), which lowers the achieved power "
-                     "below the target if left uncorrected (entropy 0.74 -> 0.80 with the correction, Table S4)")
+                     "below the target if left uncorrected (entropy 0.74 -> 0.80 with the correction, Table S2b)")
 
 
 def n_for_power_group_b(metric: str, *, delta: Optional[float] = None, alpha: float = 0.05,

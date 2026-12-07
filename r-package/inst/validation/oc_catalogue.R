@@ -17,7 +17,7 @@
 set.seed(2026)
 if (!exists("N_POOL"))      N_POOL      <- 10000   # size of the per-case bootstrap population
 if (!exists("USTAT_EXACT")) USTAT_EXACT <- FALSE   # TRUE: exact population V for the U-statistics
-                                                   # (default FALSE keeps the Table S4 reference-sample values)
+                                                   # (default FALSE keeps the Table S2a reference-sample values)
 
 # -----------------------------------------------------------------------------
 # Simulators. Each returns V, truth and est_se(n, reps) -> matrix with columns
@@ -25,7 +25,7 @@ if (!exists("USTAT_EXACT")) USTAT_EXACT <- FALSE   # TRUE: exact population V fo
 # -----------------------------------------------------------------------------
 
 sim_multinom <- function(p, g, grad = NULL) {
-  list(V = delta_var(p, g, grad = grad), truth = g(p), p = p, skew = NA,
+  list(V = delta_var(p, g, grad = grad), truth = g(p), p = p, g = g, skew = NA,
        est_se = function(n, reps) {
          D <- stats::rmultinom(reps, n, p) / n
          e <- apply(D, 2, g)
@@ -181,7 +181,7 @@ cluster_index_exact <- function(J, index) {
   m <- sum(J * h1); 4 * (sum(J * h1^2) - m^2)
 }
 kgen <- function(n) { z <- stats::rnorm(n); list(x = z + stats::rnorm(n), y = z + stats::rnorm(n)) }
-kbig <- kgen(4000); kest <- kendall_tau_variance(kbig$x, kbig$y)     # reference sample (Table S4)
+kbig <- kgen(4000); kest <- kendall_tau_variance(kbig$x, kbig$y)     # reference sample (Table S2a)
 V_kendall <- if (USTAT_EXACT) kendall_exact_V(0.5) else kest$V
 CATALOGUE[["kendall_tau"]] <- list(family = "U-statistic",
   sim = sim_parametric(V_kendall, 2 / pi * asin(0.5),          # population tau for corr 0.5

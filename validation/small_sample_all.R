@@ -1,7 +1,7 @@
 # =============================================================================
 #  small_sample_all.R
 #
-#  Small-sample validity (Table S5) for EVERY implemented variance, not only
+#  Small-sample validity (Table S3) for EVERY implemented variance, not only
 #  the 17 confusion-matrix metrics and two per-case scores.  Same
 #  data-generating processes as operating_characteristics.R (oc_catalogue.R).
 #
@@ -23,14 +23,14 @@
 #  (ratio_folded), which is the relevant one near fp = fn.
 #
 #  Defaults differ from operating_characteristics.R in three ways, all overridable:
-#    N_POOL = 100,000   per-case bootstrap population (10,000 in Table S4)
+#    N_POOL = 100,000   per-case bootstrap population (10,000 in Tables S2a/S2b)
 #    USTAT_EXACT = TRUE exact population V for Kendall's tau, Rand and Fowlkes-Mallows
-#                       (Table S4 uses V estimated from a reference sample of 3,000-4,000,
+#                       (Tables S2a/S2b uses V estimated from a reference sample of 3,000-4,000,
 #                       whose own Monte Carlo error is about 2%)
 #    NS adds 2,000 and 5,000; the three U-statistics stop at NS_USTAT (<= 1,000) because
 #    their estimators are O(n^2) per replicate
 #  Remember rm(N_POOL, USTAT_EXACT) before running operating_characteristics.R in the
-#  same session, otherwise its Table S4 numbers change.
+#  same session, otherwise its Table S2a numbers change.
 #
 #  Usage (package loaded):
 #    source("small_sample_all.R")                       # 20,000 reps, all metrics
@@ -47,7 +47,7 @@ SCRIPT_VERSION <- "2026-11-23"
 if (!exists("REPS"))    REPS    <- 20000
 if (!exists("NS"))      NS      <- c(25, 50, 100, 250, 500, 1000, 2000, 5000)
 if (!exists("NS_USTAT")) NS_USTAT <- NS[NS <= 1000]   # U-statistics are O(n^2) per replicate
-if (!exists("N_POOL"))  N_POOL  <- 100000     # per-case bootstrap population (Table S4 used 10,000)
+if (!exists("N_POOL"))  N_POOL  <- 100000     # per-case bootstrap population (Tables S2a/S2b used 10,000)
 if (!exists("USTAT_EXACT")) USTAT_EXACT <- TRUE   # exact population V for Kendall / Rand / FM
 if (!exists("ALPHA"))   ALPHA   <- 0.05
 if (!exists("EXCLUDE")) EXCLUDE <- c("entropy", "conditional_entropy", "perplexity")   # Part II
@@ -107,6 +107,13 @@ for (fam in c("confusion", "multiclass", "rate", "per-case", "U-statistic", "oth
 }
 if (length(rows) == 0) stop("no metric was run - check ONLY (", paste(ONLY, collapse = ", "), ") and EXCLUDE (", paste(EXCLUDE, collapse = ", "), ") in your workspace; rm(ONLY) runs everything")
 tab <- do.call(rbind, rows)
+if (!is.null(ONLY) && file.exists("small_sample_all.csv")) {
+  # merge the rerun rows into the existing table (same seed, so the untouched rows are unchanged)
+  old <- utils::read.csv("small_sample_all.csv", stringsAsFactors = FALSE)
+  old <- old[!(old$metric %in% tab$metric), ]
+  tab <- rbind(old, tab[, names(old)])
+  tab <- tab[order(match(tab$metric, names(CATALOGUE)), tab$n), ]
+}
 utils::write.csv(tab, "small_sample_all.csv", row.names = FALSE)
 }
 
@@ -130,7 +137,7 @@ cat(sprintf("SMALL-SAMPLE VALIDITY   %d metrics   REPS = %s   n = %s   script %s
             length(unique(tab$metric)), format(REPS, big.mark = ","), paste(NS, collapse = ", "), SCRIPT_VERSION))
 cat(sprintf("Monte Carlo error (2 SE): variance ratio +/- %.1f%%   coverage +/- %.3f\n", 200 * SE_V, 2 * SE_COV))
 cat(sprintf("Per-case population N_POOL = %s; U-statistic reference V: %s\n", format(N_POOL, big.mark = ","),
-            if (USTAT_EXACT) "exact population value" else "reference sample (as Table S4)"))
+            if (USTAT_EXACT) "exact population value" else "reference sample (as Table S2a)"))
 cat(strrep("=", 110), "\n", sep = "")
 cat("\nVariance ratio (empirical / analytic):\n"); print(ratio_w, row.names = FALSE)
 cat("\nCoverage of the 95% Wald interval:\n");     print(cov_w,   row.names = FALSE)

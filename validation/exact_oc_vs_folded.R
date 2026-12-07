@@ -40,5 +40,5 @@ if (r[["power_exact"]] >= POWER) { while (run(max(2, floor(hi * 0.8)), 5000)[["p
 while (hi - lo > 1) { mid <- (lo + hi) %/% 2; if (run(mid, 5000)[["power_exact"]] >= POWER) hi <- mid else lo <- mid }
 n_exact <- hi; rr <- run(n_exact)
 cat("n_exact", n_exact, "ratio n/n_exact", round(n_asym / n_exact, 3), "\n"); print(round(rr, 4))
-# also: type I of the nominal folded test when H0 is the truth (as in Table S4)
-u <- pvals(draw(p1, n_asym, REPS), n_asym, th1); cat("type1 at truth (Table S4 definition)", mean(u < ALPHA), "\n")
+# also: type I of the nominal folded test when H0 is the truth (as in Table S2a)
+u <- pvals(draw(p1, n_asym, REPS), n_asym, th1); cat("type1 at truth (Table S2a definition)", mean(u < ALPHA), "\n")

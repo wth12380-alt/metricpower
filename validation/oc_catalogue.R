@@ -17,7 +17,7 @@
 set.seed(2026)
 if (!exists("N_POOL"))      N_POOL      <- 10000   # size of the per-case bootstrap population
 if (!exists("USTAT_EXACT")) USTAT_EXACT <- FALSE   # TRUE: exact population V for the U-statistics
-                                                   # (default FALSE keeps the Table S4 reference-sample values)
+                                                   # (default FALSE keeps the Table S2a reference-sample values)
 
 # -----------------------------------------------------------------------------
 # Simulators. Each returns V, truth and est_se(n, reps) -> matrix with columns
@@ -25,7 +25,7 @@ if (!exists("USTAT_EXACT")) USTAT_EXACT <- FALSE   # TRUE: exact population V fo
 # -----------------------------------------------------------------------------
 
 sim_multinom <- function(p, g, grad = NULL) {
-  list(V = delta_var(p, g, grad = grad), truth = g(p), p = p, skew = NA,
+  list(V = delta_var(p, g, grad = grad), truth = g(p), p = p, g = g, skew = NA,
        est_se = function(n, reps) {
          D <- stats::rmultinom(reps, n, p) / n
          e <- apply(D, 2, g)
@@ -34,13 +34,18 @@ sim_multinom <- function(p, g, grad = NULL) {
        })
 }
 
+# Count rates are tested on the log scale, as in the package (n_for_power_rate) and
+# Table S1: theta = log(lambda), V = (lambda + lambda^2 / theta_nb) / lambda^2 = 1/lambda (+ 1/psi),
+# plug-in SE = sqrt(s^2 / n) / mean, and delta = log(rate ratio).  A sample with no
+# counts at all (mean 0) has an undefined log and is dropped like a 0/0 cell.
 sim_rate <- function(lambda, theta = Inf) {
-  list(V = var_rate(lambda, theta), truth = lambda, skew = NA,
+  list(V = var_rate(lambda, theta) / lambda^2, truth = log(lambda), skew = NA, lambda = lambda,
        est_se = function(n, reps) {
          chunked(reps, n, function(r) {
            M <- matrix(if (is.infinite(theta)) stats::rpois(n * r, lambda)
                        else stats::rnbinom(n * r, size = theta, mu = lambda), n, r)
-           cbind(colMeans(M), sqrt(col_var(M) / n)) })
+           m <- colMeans(M)
+           cbind(ifelse(m > 0, log(m), NA), sqrt(col_var(M) / n) / m) })
        })
 }
 
@@ -144,8 +149,9 @@ for (nm in L3_FAMILY$multiclass) {
   g <- if (parts[1] == "micro") metric_micro(parts[2]) else metric_macro(parts[2])
   CATALOGUE[[nm]] <- list(family = "multiclass", sim = sim_multinom(as.vector(P3), g))
 }
-CATALOGUE[["fppi"]] <- list(family = "rate", sim = sim_rate(0.5, Inf))
-CATALOGUE[["fppi_overdispersed"]] <- list(family = "rate", sim = sim_rate(0.5, 2))
+# delta for a rate is the log rate ratio of a 10% lower rate (ratio 0.9), not 10% of log(lambda)
+CATALOGUE[["fppi"]] <- list(family = "rate", sim = sim_rate(0.5, Inf), delta = -log(0.9))
+CATALOGUE[["fppi_overdispersed"]] <- list(family = "rate", sim = sim_rate(0.5, 2), delta = -log(0.9))
 for (nm in names(PERCASE_REGISTRY)) {
   CATALOGUE[[nm]] <- list(family = "per-case",
     make = local({ k <- nm; function() sim_percase(PC[[k]], PERCASE_REGISTRY[[k]]$transform) }))
@@ -181,7 +187,7 @@ cluster_index_exact <- function(J, index) {
   m <- sum(J * h1); 4 * (sum(J * h1^2) - m^2)
 }
 kgen <- function(n) { z <- stats::rnorm(n); list(x = z + stats::rnorm(n), y = z + stats::rnorm(n)) }
-kbig <- kgen(4000); kest <- kendall_tau_variance(kbig$x, kbig$y)     # reference sample (Table S4)
+kbig <- kgen(4000); kest <- kendall_tau_variance(kbig$x, kbig$y)     # reference sample (Table S2a)
 V_kendall <- if (USTAT_EXACT) kendall_exact_V(0.5) else kest$V
 CATALOGUE[["kendall_tau"]] <- list(family = "U-statistic",
   sim = sim_parametric(V_kendall, 2 / pi * asin(0.5),          # population tau for corr 0.5
