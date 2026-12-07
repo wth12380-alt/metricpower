@@ -219,7 +219,7 @@ app.py            Shiny entry point
 src/metricpower/
   core.py         engine: cell probabilities, delta method, 21 confusion-matrix metrics with gradients,
                   n/power/precision, paired comparison, clustering, small-sample checks, weighted kappa
-  families.py     multiclass, count rate, 44 per-case metrics, entropy, CV, U-statistics, R², repeatability,
+  families.py     multiclass, count rate, 43 per-case metrics, entropy, CV, U-statistics, R², repeatability,
                   two-group and paired differences
   groupb.py       dispatcher n_for_power_group_b() and the family manifest
   groupa.py       native ports of the Group A formulas + registry with the R equivalents

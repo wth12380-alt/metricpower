@@ -146,7 +146,6 @@ PC <- list(
   lcs = stats::rpois(N_POOL, 20), snr = stats::rnorm(N_POOL, 22, 4),
   psnr = stats::rnorm(N_POOL, 31, 5), cnr = stats::rnorm(N_POOL, 6, 2),
   ssim = stats::rbeta(N_POOL, 9, 2), ensemble_mse = stats::rgamma(N_POOL, 3, 6),
-  macro_mean_prob = stats::rbeta(N_POOL, 5, 5),
   dice_percase = stats::rbeta(N_POOL, 9, 2), iou_percase = stats::rbeta(N_POOL, 7, 3),
   nsd_percase = stats::rbeta(N_POOL, 8, 2),
   assd_percase = stats::rgamma(N_POOL, 2, 1.2),

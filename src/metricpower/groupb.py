@@ -32,7 +32,7 @@ GROUP_B_FAMILY: Dict[str, List[str]] = {
     "other": ["weighted_kappa", "entropy", "conditional_entropy", "coefficient_of_variation",
               "kendall_tau", "r_squared", "rand_index", "fowlkes_mallows",
               "repeatability_coefficient", "reproducibility_coefficient",
-              "discrimination_slope", "risk_difference", "paired_proportion",
+              "discrimination_slope", "macro_mean_prob", "risk_difference", "paired_proportion",
               "enhanced_detection_rate"],
     "refused": ["mahalanobis", "relative_standard_error", "timedep_auc"],
 }
@@ -299,6 +299,23 @@ def n_for_power_group_b(metric: str, *, delta: Optional[float] = None, alpha: fl
                        [f"V = {kw['sd1']:.4f}^2/{kw['prevalence']:.3f} + {kw['sd0']:.4f}^2/{1 - kw['prevalence']:.3f} = {r['V']:.5f}"],
                        ["two_proportions"], inputs=dict(delta=delta, **{k: kw[k] for k in ('mu1', 'mu0', 'sd1', 'sd0', 'prevalence')}),
                        null_value=r["estimate"] - delta)
+    if metric == "macro_mean_prob":
+        # n-dependent variance: the first n at which n_for_power(V(n)) <= n
+        n_mm = n_for_power(F.macro_mean_prob_variance(kw["mu"], kw["sigma"], kw["pi"])["V"], delta,
+                           alpha=alpha, power=power, two_sided=two_sided, deff=deff)
+        while n_for_power(F.macro_mean_prob_variance(kw["mu"], kw["sigma"], kw["pi"], n_mm)["V"], delta,
+                          alpha=alpha, power=power, two_sided=two_sided, deff=deff) > n_mm:
+            n_mm += 1
+        r = F.macro_mean_prob_variance(kw["mu"], kw["sigma"], kw["pi"], n_mm)
+        K = r["K"]; mu = np.asarray(kw["mu"], float); sd = np.asarray(kw["sigma"], float); pi = np.asarray(kw["pi"], float); pi = pi / pi.sum()
+        terms = " + ".join(f"{s:.4f}^2/{p:.3f}" for s, p in zip(sd, pi))
+        return _finish(metric, fam, r["estimate"], r["V"], delta, alpha, power, two_sided, deff,
+                       [r"\theta = \frac1K\sum_k \mu_k,\qquad V = \frac{1}{K^2}\sum_k \sigma_k^2\, n\,E\!\left[\frac{1}{n_k}\,\middle|\, n_k\ge 1\right],\quad n_k\sim\mathrm{Bin}(n,\pi_k)"],
+                       [f"\\theta = {r['estimate']:.4f},\\quad V_{{\\text{{first order}}}} = ({terms})/{K}^2 = {r['V_first_order']:.5f},\\quad V(n={n_mm}) = {r['V']:.5f}"],
+                       ["macro_mean_prob"], inputs=dict(mu=list(map(float, mu)), sigma=list(map(float, sd)), pi=list(map(float, pi)), delta=delta),
+                       null_value=r["estimate"] - delta,
+                       notes=["the estimator is the mean of the class-wise sample means; a plain per-case average estimates the micro average instead",
+                              f"V uses the exact E[1/n_k] at n = {n_mm} (about (1 - pi_k)/(n pi_k) above the first-order 1/pi_k for each class)"])
     if metric == "risk_difference":
         kap = kw.get("kappa", 0.5); r = F.risk_difference_variance(kw["p1"], kw["p2"], kap)
         res = _finish(metric, fam, r["estimate"], r["V"], delta, alpha, power, two_sided, deff,

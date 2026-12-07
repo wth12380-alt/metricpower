@@ -80,6 +80,7 @@ for (fam in c("confusion", "multiclass", "rate", "per-case", "U-statistic", "oth
     folded  <- nm == "volumetric_similarity"
     out <- character(0)
     for (n in (if (fam == "U-statistic") NS_USTAT else NS)) {
+      if (!is.null(s$V_at)) V <- s$V_at(n)             # n-dependent analytic variance (macro mean probability)
       es <- s$est_se(n, REPS)
       fin <- is.finite(es[, 1])                       # estimate defined (0/0 cells drop out)
       est <- es[fin, 1]; se <- es[fin, 2]

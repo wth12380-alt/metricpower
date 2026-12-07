@@ -174,6 +174,14 @@ SPECS["discrimination_slope"] = dict(group="B", label="Discrimination slope", fa
             _f("prevalence", "prevalence", 0.4, 0.01, 0.99, 0.01), _f("null", "slope under H0", 0.35, None, None, 0.01)],
     build=lambda v, c: n_for_power_group_b("discrimination_slope", mu1=v["mu1"], mu0=v["mu0"], sd1=v["sd1"], sd0=v["sd0"],
                                            prevalence=v["prevalence"], delta=(v["mu1"] - v["mu0"]) - v["null"], **_c(c)))
+SPECS["macro_mean_prob"] = dict(group="B", label="Macro average mean probability rate (mean over classes of the class-wise mean predicted probability; 3 classes)", family="other",
+    fields=[_f("mu1", "mean predicted probability, class 1", 0.60, 0, 1, 0.01), _f("sd1", "SD, class 1", 0.15, 0.001, 0.5, 0.01), _f("pi1", "prevalence, class 1", 0.5, 0.01, 0.98, 0.01),
+            _f("mu2", "mean predicted probability, class 2", 0.50, 0, 1, 0.01), _f("sd2", "SD, class 2", 0.15, 0.001, 0.5, 0.01), _f("pi2", "prevalence, class 2", 0.3, 0.01, 0.98, 0.01),
+            _f("mu3", "mean predicted probability, class 3", 0.40, 0, 1, 0.01), _f("sd3", "SD, class 3", 0.15, 0.001, 0.5, 0.01),
+            _f("null", "macro average under H0", 0.45, 0, 1, 0.01)],
+    build=lambda v, c: n_for_power_group_b("macro_mean_prob", mu=[v["mu1"], v["mu2"], v["mu3"]], sigma=[v["sd1"], v["sd2"], v["sd3"]],
+                                           pi=[v["pi1"], v["pi2"], max(1 - v["pi1"] - v["pi2"], 0.01)],
+                                           delta=(v["mu1"] + v["mu2"] + v["mu3"]) / 3 - v["null"], **_c(c)))
 SPECS["risk_difference"] = dict(group="B", label="Risk difference (two independent groups; also demographic parity, equalized odds)", family="other",
     fields=[_f("p1", "proportion in group 1 (H1)", 0.60, 0.01, 0.99, 0.01), _f("p2", "proportion in group 2 (H1)", 0.45, 0.01, 0.99, 0.01),
             _f("kappa", "share of the sample in group 1", 0.5, 0.05, 0.95, 0.05), _f("null", "difference under H0", 0.0, None, None, 0.01)],

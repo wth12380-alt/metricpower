@@ -95,7 +95,7 @@ PC = dict(brier=(ph - y) ** 2, root_brier=(ph - y) ** 2, nll=-np.log(np.where(y 
           ari=rng.normal(11, 3, N_POOL), forcast=rng.normal(10, 1.5, N_POOL), levenshtein=rng.poisson(12, N_POOL).astype(float),
           damerau=rng.poisson(11, N_POOL).astype(float), hamming=rng.poisson(9, N_POOL).astype(float), jaro=rng.beta(8, 3, N_POOL),
           lcs=rng.poisson(20, N_POOL).astype(float), snr=rng.normal(22, 4, N_POOL), psnr=rng.normal(31, 5, N_POOL), cnr=rng.normal(6, 2, N_POOL),
-          ssim=rng.beta(9, 2, N_POOL), ensemble_mse=rng.gamma(3, 1 / 6, N_POOL), macro_mean_prob=rng.beta(5, 5, N_POOL),
+          ssim=rng.beta(9, 2, N_POOL), ensemble_mse=rng.gamma(3, 1 / 6, N_POOL),
           dice_percase=rng.beta(9, 2, N_POOL), iou_percase=rng.beta(7, 3, N_POOL), nsd_percase=rng.beta(8, 2, N_POOL),
           assd_percase=rng.gamma(2, 1 / 1.2, N_POOL), hd95_percase=rng.gamma(1.4, 4, N_POOL))
 

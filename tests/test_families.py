@@ -98,7 +98,7 @@ def test_refusals():
 def test_manifest_counts():
     man = mp.group_b_manifest()
     assert len(man) == sum(len(v) for v in mp.GROUP_B_FAMILY.values())
-    assert len(mp.PERCASE_REGISTRY) == 44
+    assert len(mp.PERCASE_REGISTRY) == 43   # macro_mean_prob moved to the "other" family (class-wise variance)
 
 
 # ---------------------------------------------------------------- Miller–Madow and the small-n caveat (2026-11-11)

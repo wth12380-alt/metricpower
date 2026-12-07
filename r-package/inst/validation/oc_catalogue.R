@@ -34,13 +34,18 @@ sim_multinom <- function(p, g, grad = NULL) {
        })
 }
 
+# Count rates are tested on the log scale, as in the package (n_for_power_rate) and
+# Table S1: theta = log(lambda), V = (lambda + lambda^2 / theta_nb) / lambda^2 = 1/lambda (+ 1/psi),
+# plug-in SE = sqrt(s^2 / n) / mean, and delta = log(rate ratio).  A sample with no
+# counts at all (mean 0) has an undefined log and is dropped like a 0/0 cell.
 sim_rate <- function(lambda, theta = Inf) {
-  list(V = var_rate(lambda, theta), truth = lambda, skew = NA,
+  list(V = var_rate(lambda, theta) / lambda^2, truth = log(lambda), skew = NA, lambda = lambda,
        est_se = function(n, reps) {
          chunked(reps, n, function(r) {
            M <- matrix(if (is.infinite(theta)) stats::rpois(n * r, lambda)
                        else stats::rnbinom(n * r, size = theta, mu = lambda), n, r)
-           cbind(colMeans(M), sqrt(col_var(M) / n)) })
+           m <- colMeans(M)
+           cbind(ifelse(m > 0, log(m), NA), sqrt(col_var(M) / n) / m) })
        })
 }
 
@@ -119,7 +124,6 @@ PC <- list(
   lcs = stats::rpois(N_POOL, 20), snr = stats::rnorm(N_POOL, 22, 4),
   psnr = stats::rnorm(N_POOL, 31, 5), cnr = stats::rnorm(N_POOL, 6, 2),
   ssim = stats::rbeta(N_POOL, 9, 2), ensemble_mse = stats::rgamma(N_POOL, 3, 6),
-  macro_mean_prob = stats::rbeta(N_POOL, 5, 5),
   dice_percase = stats::rbeta(N_POOL, 9, 2), iou_percase = stats::rbeta(N_POOL, 7, 3),
   nsd_percase = stats::rbeta(N_POOL, 8, 2),
   assd_percase = stats::rgamma(N_POOL, 2, 1.2),
@@ -144,8 +148,9 @@ for (nm in L3_FAMILY$multiclass) {
   g <- if (parts[1] == "micro") metric_micro(parts[2]) else metric_macro(parts[2])
   CATALOGUE[[nm]] <- list(family = "multiclass", sim = sim_multinom(as.vector(P3), g))
 }
-CATALOGUE[["fppi"]] <- list(family = "rate", sim = sim_rate(0.5, Inf))
-CATALOGUE[["fppi_overdispersed"]] <- list(family = "rate", sim = sim_rate(0.5, 2))
+# delta for a rate is the log rate ratio of a 10% lower rate (ratio 0.9), not 10% of log(lambda)
+CATALOGUE[["fppi"]] <- list(family = "rate", sim = sim_rate(0.5, Inf), delta = -log(0.9))
+CATALOGUE[["fppi_overdispersed"]] <- list(family = "rate", sim = sim_rate(0.5, 2), delta = -log(0.9))
 for (nm in names(PERCASE_REGISTRY)) {
   CATALOGUE[[nm]] <- list(family = "per-case",
     make = local({ k <- nm; function() sim_percase(PC[[k]], PERCASE_REGISTRY[[k]]$transform) }))
@@ -224,6 +229,21 @@ CATALOGUE[["risk_difference"]] <- list(family = "other",
     function(n) { m <- n %/% 2
       pa <- mean(stats::rbinom(m, 1, .6)); pb <- mean(stats::rbinom(m, 1, .45))
       c(pa - pb, sqrt(risk_difference_variance(pa, pb, .5)$V / n)) }))
+# Macro-averaged mean predicted probability: class labels first, then a class-specific
+# Beta score; the estimator is the mean of the K class-wise sample means.  V is the package's
+# n-dependent variance sum(sigma_k^2 n E[1/n_k | n_k >= 1]) / K^2 at the calculated n (its
+# first-order limit is sum(sigma_k^2 / pi_k) / K^2); V_at(n) gives it at any n (small_sample_all.R).
+MMP_PI <- c(0.5, 0.3, 0.2); MMP_AB <- rbind(c(6, 4), c(5, 5), c(4, 6))
+mmp_mu <- MMP_AB[, 1] / rowSums(MMP_AB); mmp_sd <- sqrt(apply(MMP_AB, 1, function(ab) ab[1] * ab[2] / (sum(ab)^2 * (sum(ab) + 1))))
+mmp_n  <- n_for_power_macro_mean_prob(mmp_mu, mmp_sd, MMP_PI, delta = 0.10 * mean(mmp_mu))
+CATALOGUE[["macro_mean_prob"]] <- list(family = "other",
+  sim = c(sim_parametric(macro_mean_prob_variance(mmp_mu, mmp_sd, MMP_PI, mmp_n)$V, mean(mmp_mu),
+    function(n) { y <- sample.int(3, n, TRUE, prob = MMP_PI)
+      s <- stats::rbeta(n, MMP_AB[y, 1], MMP_AB[y, 2])
+      nk <- tabulate(y, 3); if (any(nk < 2)) return(c(NA_real_, NA_real_))
+      m <- tapply(s, factor(y, 1:3), mean); v <- tapply(s, factor(y, 1:3), stats::var)
+      c(mean(m), sqrt(sum(v / nk)) / 3) }),
+    list(V_at = function(n) macro_mean_prob_variance(mmp_mu, mmp_sd, MMP_PI, n)$V)))
 CATALOGUE[["paired_proportion"]] <- list(family = "other",
   sim = sim_parametric(paired_proportion_variance(.05, .12)$V, 0.07,
     function(n) { q <- stats::rmultinom(1, n, c(.05, .12, .5, .33)) / n

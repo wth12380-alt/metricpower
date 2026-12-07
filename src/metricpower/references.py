@@ -44,6 +44,7 @@ REFERENCES = {
                    "(RJafroc; Obuchowski–Rockette and Dorfman–Berbaum–Metz variance components.)",
     "wald_proportion": "Normal approximation to a binomial proportion: Var(p̂) = p(1 − p)/n; one-sample test n = (z_{1−α/2}√(p₀(1−p₀)) + z_{1−β}√(p₁(1−p₁)))²/(p₁ − p₀)². "
                        "Fleiss JL, Levin B, Paik MC. Statistical Methods for Rates and Proportions, 3rd ed. Wiley, 2003.",
+    "macro_mean_prob": "Macro-averaged class-wise mean: theta = (1/K) sum_k mu_k estimated by the mean of the class-wise sample means; Var = (1/K^2) sum_k sigma_k^2 E[1/n_k | n_k >= 1] with n_k ~ Binomial(n, pi_k) (stratified mean with random strata sizes; first order sigma_k^2/(n pi_k)).",
     "two_proportions": "Difference of two independent proportions: Var = p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂. Fleiss, Levin & Paik 2003.",
     "mcnemar": "Paired proportions (McNemar structure): only discordant pairs carry information. Var(p₁₀ − p₀₁) = (p₀₁ + p₁₀ − (p₁₀ − p₀₁)²)/n. Fleiss, Levin & Paik 2003, ch. 13.",
     "kendall_hoeffding": "Kendall's tau as a degree-2 U-statistic: √n(τ̂ − τ) → N(0, 4ζ₁); under independence ζ₁ = 1/9. Hoeffding 1948.",

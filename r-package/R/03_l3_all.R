@@ -119,7 +119,6 @@ PERCASE_REGISTRY <- list(
   cnr              = list(transform = "identity", note = "per-image contrast-to-noise"),
   ssim             = list(transform = "identity", note = "per-image structural similarity"),
   ensemble_mse     = list(transform = "identity", note = "correlated across models; not an i.i.d. mean"),
-  macro_mean_prob  = list(transform = "identity", note = "correlated across classes"),
   dice_percase     = list(transform = "identity", note = "per-image Dice; LEFT-skewed, so intervals sit above the truth"),
   iou_percase      = list(transform = "identity", note = "per-image IoU; left-skewed"),
   nsd_percase      = list(transform = "identity", note = "per-image NSD"),
@@ -280,6 +279,52 @@ discrimination_slope_variance <- function(mu1, mu0, sd1, sd0, prevalence) {
        V = sd1^2 / prevalence + sd0^2 / (1 - prevalence))
 }
 
+#' Macro-averaged mean predicted probability for the true class
+#'
+#' theta = (1/K) sum_k E(S | Y = k): the mean predicted probability of the true
+#' class, averaged over classes with equal weight. A plain per-case average of
+#' the scores estimates sum_k pi_k mu_k (the micro average), not theta, so the
+#' estimator is the mean of the K class-wise sample means and its variance is
+#'   V = (1/K^2) sum_k sigma_k^2 / pi_k   (per case; n_k ~ Binomial(n, pi_k)).
+#' The plug-in standard error is sqrt(sum_k s_k^2 / n_k) / K.
+#'
+#' With n supplied, 1 / pi_k is replaced by n E[1 / n_k | n_k >= 1], the exact
+#' finite-sample value for n_k ~ Binomial(n, pi_k) (classes with no case drop
+#' out of the estimate), which exceeds 1 / pi_k by about (1 - pi_k) / (n pi_k).
+#' n_for_power_l3() uses this n-dependent variance and solves for n.
+#'
+#' @param mu class-wise means of the score, length K
+#' @param sigma class-wise SDs of the score, length K
+#' @param pi class prevalences, length K (normalised to sum to 1)
+#' @param n planned sample size; NULL gives the large-sample (first-order) variance
+macro_mean_prob_variance <- function(mu, sigma, pi, n = NULL) {
+  K <- length(mu)
+  if (length(sigma) != K || length(pi) != K) stop("mu, sigma and pi must have the same length")
+  if (any(pi <= 0)) stop("every class prevalence must be positive")
+  pi <- pi / sum(pi)
+  w <- if (is.null(n)) 1 / pi else vapply(pi, function(p) n * e_inv_binom(n, p), numeric(1))
+  list(estimate = mean(mu), V = sum(sigma^2 * w) / K^2, K = K,
+       V_first_order = sum(sigma^2 / pi) / K^2)
+}
+
+#' E[1 / X | X >= 1] for X ~ Binomial(n, p)
+e_inv_binom <- function(n, p) {
+  k <- seq_len(n); d <- stats::dbinom(k, n, p)
+  sum(d / k) / sum(d)
+}
+
+#' Smallest n at which the macro-averaged mean probability reaches the target power,
+#' using the n-dependent variance of macro_mean_prob_variance()
+n_for_power_macro_mean_prob <- function(mu, sigma, pi, delta, alpha = 0.05, power = 0.80,
+                                        two_sided = TRUE, deff = 1) {
+  f <- function(n) n_for_power(macro_mean_prob_variance(mu, sigma, pi, n)$V, delta = delta,
+                               alpha = alpha, power = power, two_sided = two_sided, deff = deff)
+  n <- n_for_power(macro_mean_prob_variance(mu, sigma, pi)$V, delta = delta, alpha = alpha,
+                   power = power, two_sided = two_sided, deff = deff)
+  while (f(n) > n) n <- n + 1            # V(n) decreases in n, so the first n with f(n) <= n is the answer
+  n
+}
+
 #' Difference of two independent proportions
 #'
 #' Covers demographic parity, equalized odds, equality of opportunity and the
@@ -365,6 +410,7 @@ L3_FAMILY <- local({
               "coefficient_of_variation", "kendall_tau", "r_squared",
               "rand_index", "fowlkes_mallows", "repeatability_coefficient",
               "reproducibility_coefficient", "discrimination_slope",
+              "macro_mean_prob",
               "risk_difference", "paired_proportion", "enhanced_detection_rate"),
     refused = c("mahalanobis", "relative_standard_error", "timedep_auc")
   )
@@ -460,6 +506,14 @@ n_for_power_l3 <- function(metric, ..., delta = NULL, alpha = 0.05,
   }
 
   # ---- other ----
+  if (metric == "macro_mean_prob") {
+    n <- n_for_power_macro_mean_prob(args$mu, args$sigma, args$pi, delta = delta, alpha = alpha,
+                                     power = power, two_sided = two_sided, deff = deff)
+    r <- macro_mean_prob_variance(args$mu, args$sigma, args$pi, n)
+    small_n_warn(n, metric)
+    return(list(metric = metric, family = fam, estimate = r$estimate, V = r$V,
+                V_first_order = r$V_first_order, n = n, small_n = isTRUE(n < SMALL_N)))
+  }
   r <- switch(metric,
     weighted_kappa = {
       P <- args$P; W <- if (is.null(args$W)) weights_linear(nrow(P)) else args$W

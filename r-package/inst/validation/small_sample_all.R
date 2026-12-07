@@ -80,6 +80,7 @@ for (fam in c("confusion", "multiclass", "rate", "per-case", "U-statistic", "oth
     folded  <- nm == "volumetric_similarity"
     out <- character(0)
     for (n in (if (fam == "U-statistic") NS_USTAT else NS)) {
+      if (!is.null(s$V_at)) V <- s$V_at(n)             # n-dependent analytic variance (macro mean probability)
       es <- s$est_se(n, REPS)
       fin <- is.finite(es[, 1])                       # estimate defined (0/0 cells drop out)
       est <- es[fin, 1]; se <- es[fin, 2]
@@ -107,6 +108,13 @@ for (fam in c("confusion", "multiclass", "rate", "per-case", "U-statistic", "oth
 }
 if (length(rows) == 0) stop("no metric was run - check ONLY (", paste(ONLY, collapse = ", "), ") and EXCLUDE (", paste(EXCLUDE, collapse = ", "), ") in your workspace; rm(ONLY) runs everything")
 tab <- do.call(rbind, rows)
+if (!is.null(ONLY) && file.exists("small_sample_all.csv")) {
+  # merge the rerun rows into the existing table (same seed, so the untouched rows are unchanged)
+  old <- utils::read.csv("small_sample_all.csv", stringsAsFactors = FALSE)
+  old <- old[!(old$metric %in% tab$metric), ]
+  tab <- rbind(old, tab[, names(old)])
+  tab <- tab[order(match(tab$metric, names(CATALOGUE)), tab$n), ]
+}
 utils::write.csv(tab, "small_sample_all.csv", row.names = FALSE)
 }
 

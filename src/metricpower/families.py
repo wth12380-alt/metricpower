@@ -122,7 +122,6 @@ PERCASE_REGISTRY: Dict[str, dict] = {
     "cnr":            dict(transform="identity", note="per-image contrast-to-noise"),
     "ssim":           dict(transform="identity", note="per-image structural similarity"),
     "ensemble_mse":   dict(transform="identity", note="correlated across models; not an i.i.d. mean"),
-    "macro_mean_prob": dict(transform="identity", note="correlated across classes"),
     "dice_percase":   dict(transform="identity", note="per-image Dice; LEFT-skewed, so intervals sit above the truth"),
     "iou_percase":    dict(transform="identity", note="per-image IoU; left-skewed"),
     "nsd_percase":    dict(transform="identity", note="per-image NSD"),
@@ -331,6 +330,33 @@ def discrimination_slope_variance(mu1, mu0, sd1, sd0, prevalence) -> dict:
     if not 0 < prevalence < 1:
         raise ValueError("prevalence must be in (0, 1)")
     return dict(estimate=mu1 - mu0, V=sd1 ** 2 / prevalence + sd0 ** 2 / (1 - prevalence))
+
+
+def e_inv_binom(n: int, p: float) -> float:
+    """E[1/X | X >= 1] for X ~ Binomial(n, p)."""
+    from scipy.stats import binom
+    k = np.arange(1, n + 1); d = binom.pmf(k, n, p)
+    return float(np.sum(d / k) / np.sum(d))
+
+
+def macro_mean_prob_variance(mu, sigma, pi, n: Optional[int] = None) -> dict:
+    """Macro-averaged mean predicted probability for the true class.
+
+    theta = (1/K) sum_k E(S | Y = k). The estimator is the mean of the K class-wise sample means
+    (a plain per-case average estimates the micro average sum_k pi_k mu_k instead), so
+    V = (1/K^2) sum_k sigma_k^2 / pi_k per case (first order). With n given, 1/pi_k is replaced by
+    n E[1/n_k | n_k >= 1] for n_k ~ Binomial(n, pi_k), the exact finite-sample value, which exceeds
+    1/pi_k by about (1 - pi_k)/(n pi_k); n_for_power_group_b solves for n with this variance."""
+    mu = np.asarray(mu, float); sigma = np.asarray(sigma, float); pi = np.asarray(pi, float)
+    K = mu.size
+    if sigma.size != K or pi.size != K:
+        raise ValueError("mu, sigma and pi must have the same length")
+    if np.any(pi <= 0):
+        raise ValueError("every class prevalence must be positive")
+    pi = pi / pi.sum()
+    w = 1 / pi if n is None else np.array([n * e_inv_binom(int(n), float(p)) for p in pi])
+    return dict(estimate=float(mu.mean()), V=float(np.sum(sigma ** 2 * w) / K ** 2), K=int(K),
+                V_first_order=float(np.sum(sigma ** 2 / pi) / K ** 2))
 
 
 def risk_difference_variance(p1, p2, kappa: float = 0.5) -> dict:

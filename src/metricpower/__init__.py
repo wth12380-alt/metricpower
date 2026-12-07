@@ -28,7 +28,7 @@ from .families import (metric_micro, metric_macro, metric_variance_multiclass, v
                        metric_entropy, grad_entropy, entropy_variance, miller_madow_correction, entropy_miller_madow, conditional_entropy_miller_madow, metric_conditional_entropy,
                        conditional_entropy_variance, cv_variance, ustat_variance, kendall_tau_variance,
                        cluster_index_variance, r_squared_variance, repeatability_variance,
-                       discrimination_slope_variance, risk_difference_variance, paired_proportion_variance,
+                       discrimination_slope_variance, macro_mean_prob_variance, risk_difference_variance, paired_proportion_variance,
                        mahalanobis_sample_size, n_for_target_rse, timedep_auc_sample_size)
 from .groupb import GROUP_B_FAMILY, GROUP_B_INPUTS, family_of, group_b_manifest, n_for_power_group_b
 from .groupa import GROUP_A_REGISTRY, n_for_power_group_a
