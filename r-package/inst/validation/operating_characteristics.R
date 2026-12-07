@@ -62,7 +62,7 @@ for (fam in c("confusion", "multiclass", "rate", "per-case", "U-statistic", "oth
     if (nm %in% EXCLUDE) next
     s <- if (!is.null(e$sim)) e$sim else e$make()
     th1 <- s$truth; V1 <- s$V
-    delta <- if (!is.na(DELTA_ABS)) DELTA_ABS else DELTA_FRAC * abs(th1)
+    delta <- if (!is.na(DELTA_ABS)) DELTA_ABS else if (!is.null(e$delta)) e$delta else DELTA_FRAC * abs(th1)
     row <- list(metric = nm, family = fam, theta = th1, V = V1, skew = s$skew)
     if (delta <= 0) { row$note <- "theta = 0: relative delta undefined"; rows[[nm]] <- row; next }
     # per-case means are analysed with a one-sample t-test (sample SD as SE): size with the
