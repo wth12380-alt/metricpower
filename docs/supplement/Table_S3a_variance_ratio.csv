@@ -1,0 +1,83 @@
+Metric,Family,n = 25,n = 50,n = 100,n = 250,n = 500,"n = 1,000","n = 2,000","n = 5,000"
+Accuracy,confusion matrix,1.000,1.004,1.003,0.982,1.006,0.987,0.997,1.000
+Sensitivity,confusion matrix,1.042,1.048,0.989,1.012,1.003,1.008,1.002,0.980
+Specificity,confusion matrix,1.051,1.023,1.000,1.013,0.998,1.004,0.993,0.993
+PPV,confusion matrix,1.063,1.032,1.013,0.995,1.011,0.985,0.999,0.999
+NPV,confusion matrix,1.055,1.005,1.000,0.994,1.004,1.001,1.003,1.003
+Balanced Accuracy,confusion matrix,1.056,1.012,1.018,1.035,1.002,1.004,0.982,1.007
+Youden index,confusion matrix,1.038,1.029,1.029,1.012,1.002,1.009,1.004,1.006
+DSC / F1 (pooled),confusion matrix,1.115,1.055,0.996,0.997,0.999,1.020,0.997,0.996
+Fβ,confusion matrix,1.080,1.011,1.004,1.005,0.998,1.001,0.991,1.006
+IoU (pooled),confusion matrix,1.030,1.031,0.996,1.013,0.987,1.004,1.004,1.003
+MCC,confusion matrix,1.037,1.014,1.021,1.003,1.008,0.991,0.985,0.997
+Expected cost,confusion matrix,0.993,0.991,0.996,1.007,1.003,0.995,1.025,1.007
+Net Benefit,confusion matrix,0.995,1.000,1.008,0.997,0.990,1.010,0.999,0.986
+Markedness,confusion matrix,1.053,1.002,0.986,0.994,1.020,0.993,0.999,1.001
+Balanced error rate,confusion matrix,1.048,1.022,1.011,1.013,1.004,1.011,0.996,0.994
+False discovery rate,confusion matrix,1.058,1.028,0.999,0.996,0.989,1.013,0.982,1.014
+False omission rate,confusion matrix,1.022,1.002,1.018,1.018,0.991,0.987,0.997,1.001
+Class error,confusion matrix,1.048,1.025,1.010,1.013,1.002,0.972,1.005,1.009
+False referral rate,confusion matrix,1.053,1.021,1.019,1.005,1.017,1.009,0.997,1.008
+Volumetric Similarity†,confusion matrix,1.159,1.077,1.023,1.022,1.006,1.009,1.010,0.995
+IoR,confusion matrix,1.055,1.014,1.004,1.009,1.008,1.005,1.001,0.989
+Micro-averaged precision,k-class table,1.014,1.004,1.003,1.004,0.999,1.000,0.993,1.003
+Micro-averaged recall,k-class table,1.002,0.996,1.019,1.020,1.013,0.998,0.984,1.003
+Micro-averaged F1,k-class table,1.000,1.007,1.001,0.999,1.004,1.010,1.007,1.010
+Macro-averaged precision,k-class table,1.120,1.053,1.006,0.990,1.012,1.022,1.006,1.004
+Macro-averaged recall,k-class table,1.094,1.046,1.039,1.005,1.011,1.014,0.998,1.003
+Macro-averaged F1,k-class table,1.130,1.059,1.026,1.004,1.000,1.009,0.999,0.995
+FPPI (Poisson),count rate,1.160,1.043,1.031,1.013,1.015,1.002,1.001,0.989
+FPPI (negative binomial),count rate,1.181,1.077,1.008,1.003,1.011,0.992,1.008,0.988
+Brier score,per-case mean,1.009,0.984,1.008,1.007,0.989,1.003,0.991,1.008
+Root Brier score,per-case mean,1.006,1.004,1.010,1.023,0.992,1.007,0.997,1.009
+NLL (log loss),per-case mean,1.022,1.013,0.989,1.015,0.996,0.985,1.006,1.024
+Cross-entropy,per-case mean,1.006,1.001,1.014,1.004,0.995,1.000,1.013,0.987
+MAE,per-case mean,0.981,0.991,1.001,0.979,1.002,0.999,0.985,1.001
+MSE,per-case mean,0.980,1.017,0.985,1.006,1.007,1.006,1.012,1.001
+RMSE,per-case mean,0.995,0.987,1.004,0.998,0.995,1.013,1.027,1.015
+MRR,per-case mean,1.009,0.987,1.014,0.997,1.002,1.001,0.998,0.980
+MAPE,per-case mean,1.005,1.002,0.989,1.007,0.993,1.004,1.000,0.997
+sMAPE,per-case mean,1.005,1.006,1.002,0.996,0.998,0.992,1.004,1.010
+MASE,per-case mean,1.009,1.005,1.009,1.004,1.010,1.012,1.001,1.015
+ROUGE-N,per-case mean,0.998,0.996,1.003,0.979,1.016,1.020,0.991,0.982
+ROUGE-1,per-case mean,0.977,0.985,0.999,1.019,0.992,0.998,1.002,1.000
+ROUGE-2,per-case mean,1.011,1.005,1.013,0.988,0.999,0.992,1.001,0.988
+ROUGE-3,per-case mean,1.017,0.998,0.996,0.998,0.994,0.992,0.990,1.010
+ROUGE-L,per-case mean,0.999,0.987,0.989,0.984,0.991,0.995,1.006,1.017
+ROUGE-W,per-case mean,1.000,1.011,1.009,1.011,0.998,1.007,1.005,0.995
+ROUGE-S,per-case mean,1.008,0.997,0.999,1.004,1.006,0.992,0.991,1.004
+ROUGE-SU,per-case mean,1.000,1.007,1.006,0.995,0.991,1.001,0.990,1.018
+BERTScore,per-case mean,1.004,0.984,1.013,1.004,0.986,0.994,1.005,0.999
+METEOR,per-case mean,1.009,0.980,1.004,1.007,1.013,0.996,0.992,1.006
+Flesch reading ease,per-case mean,1.005,1.002,1.003,0.997,0.989,0.994,0.997,1.024
+Flesch–Kincaid grade level,per-case mean,0.978,1.008,0.995,0.994,0.989,0.989,0.991,1.008
+Gunning fog index,per-case mean,1.013,0.997,0.995,1.003,1.010,1.002,0.978,0.988
+SMOG index,per-case mean,0.996,0.993,0.987,0.990,0.980,1.009,0.995,1.004
+ARI,per-case mean,1.012,1.000,0.986,0.981,1.004,0.997,0.992,1.009
+FORCAST,per-case mean,1.006,1.008,0.990,0.997,0.994,0.998,0.997,1.014
+Levenshtein distance,per-case mean,1.003,0.987,1.010,1.024,1.000,0.999,1.007,0.993
+Damerau–Levenshtein distance,per-case mean,0.995,0.994,1.010,1.000,1.009,1.012,1.004,0.976
+Hamming distance,per-case mean,1.002,0.995,1.012,0.995,1.009,0.988,1.008,1.009
+Jaro similarity,per-case mean,0.996,1.013,0.992,1.009,0.993,0.998,0.994,0.999
+LCS length,per-case mean,1.001,1.016,1.017,0.999,1.003,1.009,1.006,0.991
+SNR,per-case mean,1.008,0.980,1.003,1.012,1.007,0.995,0.991,1.008
+PSNR,per-case mean,1.004,0.992,1.024,0.994,1.008,0.987,0.989,1.007
+CNR,per-case mean,1.002,1.005,1.004,0.994,0.996,1.008,0.995,0.999
+SSIM,per-case mean,1.004,1.009,1.014,1.003,0.992,0.993,0.997,1.001
+Ensemble MSE,per-case mean,1.012,0.997,0.994,1.004,1.014,1.015,1.021,0.978
+Macro mean probability,other,0.965,0.993,1.013,1.013,0.997,1.028,1.000,1.008
+Dice (per case),per-case mean,0.991,1.000,1.004,0.998,0.996,0.998,0.993,1.004
+IoU (per case),per-case mean,1.007,0.982,1.008,1.000,1.007,0.990,0.989,0.998
+NSD (per case),per-case mean,0.996,0.984,0.992,1.006,1.000,1.003,1.029,0.991
+ASSD (per case),per-case mean,0.996,0.995,0.988,1.004,0.991,0.989,1.005,0.968
+HD95 (per case),per-case mean,1.012,1.004,0.988,0.999,0.990,1.014,0.996,0.997
+Kendall's τ,U-statistic,1.185,1.083,1.047,1.021,1.008,1.006,—,—
+Rand index,U-statistic,1.049,1.023,1.005,1.002,1.020,1.002,—,—
+Fowlkes–Mallows index,U-statistic,1.065,1.035,1.019,1.022,1.002,1.003,—,—
+Weighted κ,other,1.042,1.019,1.012,0.971,1.011,0.987,0.996,0.997
+R²,other,1.012,1.014,1.002,1.003,0.988,0.999,0.998,0.998
+Coefficient of Variation,other,1.046,1.013,1.023,0.996,1.016,0.999,1.004,0.999
+Repeatability Coefficient,other,0.970,1.018,1.004,1.014,0.979,1.010,0.984,1.005
+Discrimination slope,other,1.069,1.022,1.008,1.010,0.995,1.001,1.003,1.014
+Risk Difference,other,1.045,0.994,0.994,1.010,0.989,1.011,1.012,1.000
+Paired proportion difference,other,1.000,0.999,1.014,0.997,1.015,1.007,1.000,1.005

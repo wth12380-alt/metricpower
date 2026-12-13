@@ -198,7 +198,7 @@ implemented variance and checks the empirical type I error and power at the n th
   `n_for_power_percase`; the "pilot per-case scores" box in the app) resamples them as the data-generating
   model, calibrates the t critical value so that the type I error is α by construction, and returns the
   smallest n whose simulated power reaches the target — the a priori form of the finite-sample calibration
-  in the validation (`validation/exact_oc.R`, Table S2b). On the Table S4 models it reproduces the calibrated
+  in the validation (`validation/exact_oc.R`, Table S2b). On the Table S4 models ([`docs/supplement/`](docs/supplement/)) it reproduces the calibrated
   n there within Monte Carlo error (SSIM 17 → 19–21, per-case Dice 16–17 → 19–20, BERTScore 8 → 9, Jaro 27 → 29).
   This is still a priori planning: the pilot replaces an assumed distribution, nothing is estimated from
   the study itself.
@@ -229,6 +229,9 @@ src/metricpower/
 tests/            pytest suite
 validation/       Monte Carlo validation script and its last output
 scripts/          check.sh, crosscheck.py, crosscheck.R
+docs/supplement/  repository-hosted supplementary tables of the manuscript (Table S1 metric catalogue,
+                  Table S3 small-sample behavior, Table S4 data-generating processes, supplemental
+                  references), as PDF/DOCX and CSV
 ```
 
 ## License

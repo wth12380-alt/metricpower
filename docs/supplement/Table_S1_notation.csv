@@ -1,0 +1,27 @@
+Symbol,Meaning
+n,"Number of independent sampling units (cases, images, documents, subjects or pairs, as stated in the row)"
+θ,Population value of the metric
+θ̂,"Estimate of the population value of the metric. √n(θ̂ − θ) → N(0, V), so Var(θ̂) ≈ V/n"
+V,Per-unit variance of the metric (column “Per-unit variance V”)
+Δ,Difference to be detected: alternative value minus null value of the metric
+α,Two-sided type I error rate
+β,Type II error rate. Power = 1 − β
+zq,q-quantile of the standard normal distribution. z1−α/2 = 1.96 and z1−β = 0.84 for α = 0.05 and power 0.80
+(W),Wald formula: n = (z1−α/2 + z1−β)² V / Δ²
+(S),"Score formula: n = (z1−α/2 √V0 + z1−β √V1)² / Δ², where V0 and V1 are the per-unit variances under the null and the alternative hypothesis. The software uses (S) when V0 > V1"
+(T),"Noncentral-t formula for a per-case mean: n = min{n : P(|Tn−1,δ| > tn−1,1−α/2) ≥ 1 − β}, with δ = Δ√(n/σ²). Equals (W) with V = σ² for large n"
+"Tν,δ, tν,q","Noncentral t variable with ν degrees of freedom and noncentrality δ, and the q-quantile of the central t distribution with ν degrees of freedom"
+δ,Noncentrality parameter in (T)
+σ²,Between-case variance of a per-case score
+"p = (TP, FP, FN, TN)",Population cell probabilities of the 2 × 2 confusion matrix. Σ = diag(p) − pp′ is their multinomial covariance
+∇g,"Gradient of the metric with respect to (TP, FP, FN, TN). V = ∇g′Σ∇g (equation S1)"
+Se,Sensitivity
+Sp,Specificity
+φ,Prevalence
+w,Share of cases in the first group of a two-group comparison (risk difference)
+"P = (p11, …, pkk)",Vectorised cell probabilities of a k × k table
+ζ1,First-order Hoeffding component of a degree-2 U-statistic. V = 4ζ1
+λ,Mean count per image of a count rate (FPPI)
+ψ,Negative-binomial dispersion parameter of a count rate (FPPI). The per-image variance is λ + λ²/ψ. The Poisson model is the limit ψ → ∞
+deff,Design effect 1 + (m̄ − 1)ρ for m̄ correlated units per image with intraclass correlation ρ
+ρ,Intraclass correlation

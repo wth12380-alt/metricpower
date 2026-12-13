@@ -1,0 +1,83 @@
+Metric,Family,Data-generating model,Parameters,Population value
+Accuracy,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.750
+Sensitivity,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.700
+Specificity,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.800
+PPV,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.778
+NPV,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.727
+Balanced Accuracy,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.750
+Youden index,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.500
+DSC / F1 (pooled),confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.737
+Fβ,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50; β = 2",0.714
+IoU (pooled),confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.583
+MCC,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.503
+Expected cost,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50; c_FP = 1, c_FN = 5",0.850
+Net Benefit,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50; threshold 0.20",0.325
+Markedness,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.505
+Balanced error rate,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.250
+False discovery rate,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.222
+False omission rate,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.273
+Class error,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.300
+False referral rate,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.222
+Volumetric Similarity,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.947
+IoR,confusion matrix,Multinomial over the 4 confusion-matrix cells,"sensitivity 0.70, specificity 0.80, prevalence 0.50",0.700
+Micro-averaged precision,k-class table,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23)",0.750
+Micro-averaged recall,k-class table,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23)",0.750
+Micro-averaged F1,k-class table,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23)",0.750
+Macro-averaged precision,k-class table,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23)",0.748
+Macro-averaged recall,k-class table,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23)",0.747
+Macro-averaged F1,k-class table,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23)",0.747
+FPPI (Poisson),count rate,"Poisson counts per image, analysed on the log scale (Δ = log 0.9)",mean 0.5,0.500
+FPPI (negative binomial),count rate,"Negative binomial counts per image, analysed on the log scale (Δ = log 0.9)","mean 0.5, size 2",0.500
+Brier score,per-case mean,Bootstrap resample of per-case scores,"y ~ Bernoulli(0.30), logit p̂ ~ N(−0.8 + 1.8y, 1); score (p̂ − y)²",0.145
+Root Brier score,per-case mean,Bootstrap resample of per-case scores,as Brier score; √ of the mean,0.381
+NLL (log loss),per-case mean,Bootstrap resample of per-case scores,"y ~ Bernoulli(0.30), logit p̂ ~ N(−0.8 + 1.8y, 1); score −log p̂(y)",0.454
+Cross-entropy,per-case mean,Bootstrap resample of per-case scores,as NLL,0.454
+MAE,per-case mean,Bootstrap resample of per-case scores,"|N(0, 2)|",1.614
+MSE,per-case mean,Bootstrap resample of per-case scores,"N(0, 2)²",3.968
+RMSE,per-case mean,Bootstrap resample of per-case scores,"N(0, 2)²; √ of the mean",2.023
+MRR,per-case mean,Bootstrap resample of per-case scores,1 / (1 + Geometric(0.45)),0.652
+MAPE,per-case mean,Bootstrap resample of per-case scores,"|N(0, 1)| / (2 + |N(0, 0.3)|)",0.359
+sMAPE,per-case mean,Bootstrap resample of per-case scores,"Beta(2, 6)",0.251
+MASE,per-case mean,Bootstrap resample of per-case scores,"Gamma(2, 2)",0.997
+ROUGE-N,per-case mean,Bootstrap resample of per-case scores,"Beta(5, 4)",0.555
+ROUGE-1,per-case mean,Bootstrap resample of per-case scores,"Beta(6, 3)",0.667
+ROUGE-2,per-case mean,Bootstrap resample of per-case scores,"Beta(3, 6)",0.335
+ROUGE-3,per-case mean,Bootstrap resample of per-case scores,"Beta(2, 8)",0.201
+ROUGE-L,per-case mean,Bootstrap resample of per-case scores,"Beta(5, 3)",0.626
+ROUGE-W,per-case mean,Bootstrap resample of per-case scores,"Beta(4, 4)",0.502
+ROUGE-S,per-case mean,Bootstrap resample of per-case scores,"Beta(3, 5)",0.375
+ROUGE-SU,per-case mean,Bootstrap resample of per-case scores,"Beta(4, 5)",0.443
+BERTScore,per-case mean,Bootstrap resample of per-case scores,"Beta(20, 3)",0.870
+METEOR,per-case mean,Bootstrap resample of per-case scores,"Beta(4, 4)",0.499
+Flesch reading ease,per-case mean,Bootstrap resample of per-case scores,"N(45, 12)",45.30
+Flesch–Kincaid grade level,per-case mean,Bootstrap resample of per-case scores,"N(11, 2.5)",11.00
+Gunning fog index,per-case mean,Bootstrap resample of per-case scores,"N(13, 3)",13.01
+SMOG index,per-case mean,Bootstrap resample of per-case scores,"N(12, 2)",12.03
+ARI,per-case mean,Bootstrap resample of per-case scores,"N(11, 3)",11.02
+FORCAST,per-case mean,Bootstrap resample of per-case scores,"N(10, 1.5)",10.01
+Levenshtein distance,per-case mean,Bootstrap resample of per-case scores,Poisson(12),11.96
+Damerau–Levenshtein distance,per-case mean,Bootstrap resample of per-case scores,Poisson(11),10.99
+Hamming distance,per-case mean,Bootstrap resample of per-case scores,Poisson(9),9.024
+Jaro similarity,per-case mean,Bootstrap resample of per-case scores,"Beta(8, 3)",0.727
+LCS length,per-case mean,Bootstrap resample of per-case scores,Poisson(20),20.01
+SNR,per-case mean,Bootstrap resample of per-case scores,"N(22, 4)",21.96
+PSNR,per-case mean,Bootstrap resample of per-case scores,"N(31, 5)",30.95
+CNR,per-case mean,Bootstrap resample of per-case scores,"N(6, 2)",5.972
+SSIM,per-case mean,Bootstrap resample of per-case scores,"Beta(9, 2)",0.817
+Ensemble MSE,per-case mean,Bootstrap resample of per-case scores,"Gamma(3, 6)",0.498
+Macro mean probability,other,"Class label from π = (0.5, 0.3, 0.2), then Beta(6, 4), Beta(5, 5) or Beta(4, 6) by class","μ = (0.60, 0.50, 0.40)",0.500
+Dice (per case),per-case mean,Bootstrap resample of per-case scores,"Beta(9, 2)",0.819
+IoU (per case),per-case mean,Bootstrap resample of per-case scores,"Beta(7, 3)",0.699
+NSD (per case),per-case mean,Bootstrap resample of per-case scores,"Beta(8, 2)",0.801
+ASSD (per case),per-case mean,Bootstrap resample of per-case scores,"Gamma(2, 1.2)",1.666
+HD95 (per case),per-case mean,Bootstrap resample of per-case scores,"Gamma(1.4, 0.25)",5.574
+Kendall's τ,U-statistic,Bivariate normal pairs,correlation 0.5,0.333
+Rand index,U-statistic,Pairs of cluster labels from a 3 × 3 joint table,"J = (0.22, 0.04, 0.02; 0.03, 0.25, 0.05; 0.02, 0.05, 0.32)",0.763
+Fowlkes–Mallows index,U-statistic,Pairs of cluster labels from a 3 × 3 joint table,"J = (0.22, 0.04, 0.02; 0.03, 0.25, 0.05; 0.02, 0.05, 0.32)",0.652
+Weighted κ,other,Multinomial over the 9 cells of a 3 × 3 table,"P = (0.30, 0.04, 0.02; 0.05, 0.22, 0.05; 0.03, 0.06, 0.23); linear weights",0.665
+R²,other,Bivariate normal regression,"x ~ N(0, 1), y = 0.7x + √0.51 ε, ε ~ N(0, 1)",0.490
+Coefficient of Variation,other,Normal measurements,"N(4, 1)",0.250
+Repeatability Coefficient,other,Two replicate measurements per case,within-case SD 0.5,1.386
+Discrimination slope,other,Predicted risks by outcome,"y ~ Bernoulli(0.40); risk ~ N(0.7, 0.2) if y = 1, N(0.3, 0.2) if y = 0",0.400
+Risk Difference,other,Two independent Bernoulli groups of n/2,p = 0.60 and 0.45,0.150
+Paired proportion difference,other,Multinomial over the 4 paired-outcome cells,"(0.05, 0.12, 0.50, 0.33)",0.070

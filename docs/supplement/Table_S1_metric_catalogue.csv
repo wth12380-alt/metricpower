@@ -1,0 +1,92 @@
+Metric,Definition,Original ref.,Per-unit variance V,Sample size n,Variance ref.,Software
+1. Confusion-matrix-based classification (24)
+Accuracy,(TP+TN)/N,(S29),"V = p(1−p); linear in the cells, so the delta method is exact",(W) or (S),"(S3,S1)",presize::prec_prop
+Sensitivity (Se; recall),TP/(TP+FN),(S30),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = (FN/S², 0, −TP/S², 0), S = TP+FN; equals Se(1−Se)/φ per enrolled case","(W) or (S); divide by φ for the number of enrolled cases, with V defined per enrolled case","(S14,S1)",MKpower::power.diagnostic.test; presize::prec_sens
+Specificity (Sp),TN/(TN+FP),(S30),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = (0, −TN/T², 0, FP/T²), T = TN+FP; equals Sp(1−Sp)/(1−φ)",(W) or (S); divide by 1 − φ for the number of enrolled cases,"(S14,S1)",MKpower::power.diagnostic.test; presize::prec_spec
+"Positive Predictive Value (PPV, precision)",TP/(TP+FP),(S31),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = (FP/U², −TP/U², 0, 0), U = TP+FP (denominator random)",(W) or (S),"(S1,S3)",presize::prec_prop (conditional on predicted positives)
+Negative Predictive Value (NPV),TN/(TN+FN),(S31),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = (0, 0, −TN/W², FN/W²), W = TN+FN",(W) or (S),"(S1,S3)",presize::prec_prop
+Balanced Accuracy,(Se + Sp)/2,(S32),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ½(∇Se + ∇Sp); V = ¼[Se(1−Se)/φ + Sp(1−Sp)/(1−φ)]",(W) or (S),(S1),new
+Balanced error rate,1 − balanced accuracy,(S32),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = −∇BA (same V as balanced accuracy)",(W),(S1),new
+Youden index,Se + Sp − 1,(S33),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ∇Se + ∇Sp; V = Se(1−Se)/φ + Sp(1−Sp)/(1−φ)",(W) or (S),(S1),new
+Dice Similarity Coefficient / F1 (pooled) (DSC),2TP/(2TP+FP+FN),"(S34,S35,S36)","V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = (2(B−A)/B², −A/B², −A/B², 0), A = 2TP, B = 2TP+FP+FN",(W) or (S),"(S5,S1)",new; confidence interval (Python) gives the CI
+Fβ,(1+β²)TP/((1+β²)TP + β²FN + FP),(S36),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ((1+β²)(B−A)/B², −A/B², −Aβ²/B², 0), A = (1+β²)TP, B = (1+β²)TP + β²FN + FP",(W) or (S),"(S5,S1)",new
+Matthews Correlation Coefficient (MCC),(TP·TN − FP·FN)/√((TP+FP)(TP+FN)(TN+FP)(TN+FN)),(S37),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ∇N/D − (N/D)∇log D, N = TP·TN − FP·FN, D = √(U S T W), ∇N = (TN, −FN, −FP, TP), ∇log D = ½(1/U+1/S, 1/U+1/T, 1/S+1/W, 1/T+1/W)",(W) or (S),"(S38,S1)",new
+Markedness,PPV + NPV − 1,(S39),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ∇PPV + ∇NPV = (FP/U², −TP/U², −TN/W², FN/W²)",(W) or (S),(S1),new
+False discovery rate,FP/(TP+FP) = 1 − PPV,(S40),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = −∇PPV",(W),(S1),new
+False omission rate,FN/(TN+FN) = 1 − NPV,(S39),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = −∇NPV",(W),(S1),new
+Class error,FN/(TP+FN) = 1 − Se,(S41),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = −∇Se",(W),(S1),new
+False referral rate,FP/(TP+FP) among referred cases,(S41),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = −∇PPV",(W),(S1),new
+Micro-averaged precision,"pool the k one-vs-rest 2×2 tables, then TP/(TP+FP)",(S42),"k×k table vectorised to k² cells; V = ∇g′(diag(P) − PP′)∇g, numerical gradient",(W),"(S5,S1)",new; confidenceinterval (Python) gives the CI
+Micro-averaged recall,pooled TP/(TP+FN),(S42),"k×k table vectorised to k² cells; V = ∇g′(diag(P) − PP′)∇g, numerical gradient of pooled TP/(TP+FN)",(W),"(S5,S1)",new
+Micro-averaged F1,pooled 2TP/(2TP+FP+FN),(S42),"k×k table vectorised to k² cells; V = ∇g′(diag(P) − PP′)∇g, numerical gradient of pooled 2TP/(2TP+FP+FN)",(W),"(S5,S1)",new
+Macro-averaged precision,mean over classes of the per-class precision,(S42),"k×k table vectorised to k² cells, P = (p₁₁, …, p_kk); V = ∇g′(diag(P) − PP′)∇g, numerical gradient of (1/k) Σⱼ precisionⱼ",(W),"(S5,S1)",new
+Macro-averaged recall,mean over classes of the per-class recall,(S42),"k×k table vectorised to k² cells, P = (p₁₁, …, p_kk); V = ∇g′(diag(P) − PP′)∇g, numerical gradient of (1/k) Σⱼ recallⱼ",(W),"(S5,S1)",new
+Macro-averaged F1,mean over classes of the per-class F1,(S42),"k×k table vectorised to k² cells, P = (p₁₁, …, p_kk); V = ∇g′(diag(P) − PP′)∇g, numerical gradient of (1/k) Σⱼ F1ⱼ",(W),"(S5,S1)",new
+"False Positives Per Image (FPPI, Poisson)","mean number of false-positive marks per image, λ","(S43,S44)",V = λ (log scale: 1/λ),"(W) on the log scale: V = 1/λ, Δ = log(rate ratio), n = images",(S8),new
+"False Positives Per Image (FPPI, negative binomial)",λ with over-dispersion ψ,"(S43,S44)",V = λ + λ²/ψ (log scale: 1/λ + 1/ψ),as above,(S8),new
+2. Precision–recall and ranking (1)
+Mean Reciprocal Rank (MRR),mean over cases of 1/rank of the correct item,(S45),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+4. Calibration and probabilistic (6)
+Expected cost,c_TP p_TP + c_FP p_FP + c_FN p_FN + c_TN p_TN c_TP/FP/FN/TN: cost of true positive/false positive/false negative/true negative p_TP/FP/FN/TN: probability of true positive/false positive/false negative/true negative,(S46),"linear in the cells, exact: V = Σ c_i² p_i − (Σ c_i p_i)², where i runs over the four cells TP, FP, FN, TN",(W),(S1),new
+Brier score,mean over cases of (p − y)²,(S47),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),"(S9,S2)",new
+Root Brier score,√(mean Brier),(S29),V = σ²/(4μ) (delta method on the square root),(T),"(S1,S2)",new
+"Negative Log-Likelihood (NLL, log loss)",mean over cases of −log p(y),(S48),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Cross-entropy,mean over cases of −Σ_c y_c log p_c (equals the log loss for one-hot labels),(S48),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Macro average mean probability rate,mean over classes of the mean predicted probability for the true class,(S41),"V = (1/K²) Σₖ σₖ² n E[1/nₖ], nₖ ~ Binomial(n, πₖ) conditional on nₖ ≥ 1 (first-order limit (1/K²) Σₖ σₖ²/πₖ). The estimator is the mean of the K class-wise sample means, because a per-case average estimates Σₖ πₖ μₖ instead",(W),(S2),new
+5. Segmentation and overlap (5)
+Intersection over Union / Jaccard (pooled) (IoU),TP/(TP+FP+FN),(S50),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ((FP+FN)/R², −TP/R², −TP/R², 0), R = TP+FP+FN",(W) or (S),"(S5,S1)",new
+Volumetric Similarity,1 − |FP−FN|/(2TP+FP+FN),(S51),"Write N = FP − FN and D = 2TP + FP + FN, so that VS = 1 − |N|/D. The estimate N̂ is normal with mean μ = N and variance s² = Var(N̂), so Y = |N̂| is folded normal: Var|Y| = μ² + s² − (E|Y|)², E|Y| = 2sφ(μ/s) + μ(2Φ(μ/s) − 1), the delta-method gradient sgn(N)/D²·(2N, −(D − N), D + N, 0) is its |μ|/s → ∞ limit and fails within ~3 SE of FP = FN","folded-normal test of H0: VS = VS₀ (null value) when the true value is VS₁ (planning value): smallest n at which the power reaches 1 − β. Critical values are the folded-normal quantiles of |N̂| under H0, where |N| = D(1 − VS₀)",(S1),"new (folded-normal test, Appendix S1)"
+Intersection over Reference (IoR),TP/(TP+FN) at the pixel level,(S51),"V = ∇g′Σ∇g with Σ = diag(p) − pp′, p = (TP, FP, FN, TN); ∇g = ∇Se; multiply n by deff = 1 + (m̄−1)ρ for pixels within an image",(W) × deff,"(S1,S4)",new
+Dice coefficient (per case),mean over cases of the per-case Dice,(S34),"V = σ² (between-case variance of the per-case score; exact for any distribution); left-skewed, intervals miss above the truth",(T),(S2),new; segauge (Python) gives a bootstrap CI
+Intersection over Union (per case) (IoU),mean over cases of the per-case IoU,(S50),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+6. Distance / geometry (3),,,,,,
+Normalized Surface Dice (per case) (NSD),mean over cases of the surface-distance agreement within tolerance τ,(S52),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Average Symmetric Surface Distance (per case) (ASSD),mean over cases of the mean boundary-to-boundary distance,(S53),V = σ² (between-case variance of the per-case score; exact for any distribution); right-skewed,(T),(S2),new
+95th-percentile Hausdorff Distance (per case) (HD95),mean over cases of the per-case HD95,(S54),"V = σ² (between-case variance of the per-case score; exact for any distribution); right-skewed (the per-case HD95 itself is an order statistic, its mean over cases is an ordinary mean)",(T),(S2),new
+7. Regression / error (7)
+Mean Absolute Error (MAE),mean |ŷ − y|,(S55),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Mean Squared Error (MSE),mean (ŷ − y)²,(S56),V = σ² (between-case variance of the per-case score; exact for any distribution); strongly right-skewed,(T),(S2),new
+Root Mean Squared Error (RMSE),√MSE,(S56),V = σ²_MSE/(4·MSE) (delta on the square root),(T),"(S1,S2)",new
+Mean Absolute Percentage Error (MAPE),mean |(ŷ−y)/y|,(S56),"V = σ² (between-case variance of the per-case score; exact for any distribution); undefined at y = 0, heavy-tailed",(T),(S2),new
+symmetric Mean Absolute Percentage Error (sMAPE),mean 2|ŷ−y|/(|ŷ|+|y|),(S57),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Mean Absolute Scaled Error (MASE),MAE scaled by the in-sample naïve-forecast MAE,(S56),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Ensemble MSE,MSE of the ensemble prediction,(S41),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+"8. Correlation, agreement, reliability (8)"
+Kendall's τ,(concordant − discordant pairs)/(n choose 2),(S58),"degree-2 U-statistic: V = 4ζ₁, ζ₁ = Var E[h(Z,Z′)|Z]; ζ₁ = 1/9 under independence",(W),(S10),new (cor.test gives the test only)
+Rand index,pair agreement between two partitions,(S59),degree-2 U-statistic over pairs: V = 4ζ₁ (Hoeffding projection from the contingency table),(W),"(S10,S11)",new
+Fowlkes–Mallows index,n₁₁/√((n₁₁+n₁₀)(n₁₁+n₀₁)) over item pairs,(S60),as above,(W),"(S10,S11)",new
+Weighted kappa (κ),(p_o − p_e)/(1 − p_e) with weights w_ij,(S61),"V = {Σ_ij p_ij[w_ij(1−p_e) − (w̄_i· + w̄_·j)(1−p_o)]² − (p_o p_e − 2p_e + p_o)²}/(1−p_e)⁴, where p_ij is the probability of cell (i, j) of the k × k rater table, p_i· and p_·j are its marginals, p_o = Σ_ij w_ij p_ij is the weighted observed agreement, p_e = Σ_ij w_ij p_i· p_·j is the weighted chance-expected agreement, and w̄_i· = Σ_j w_ij p_·j and w̄_·j = Σ_i w_ij p_i· are the weighted marginal means (engine reproduces it exactly)",(W),(S6),"new (DescTools, psych, vcd give the CI)"
+R-squared (R²),1 − SSE/SST,(S62),V = 4ρ²(1−ρ²)² (delta on r²); vanishes at ρ = 0,(W),(S1),new
+Coefficient of Variation,σ/μ,(S63),V = cv²(0.5 + cv²) under normality,(W),(S1),new
+Repeatability Coefficient,1.96√2·σ_w,"(S64,S65)","V = (1.96√2)²σ_w²/(2(m−1)), m replicates per subject",(W),(S65),new
+Discrimination slope,mean predicted risk in cases − in controls,(S66),V = σ₁²/φ + σ₀²/(1−φ),(W),(S3),new
+"9. Fairness, survival, decision, NLP, readability (24)"
+Net Benefit,p_TP − p_FP·p_t/(1−p_t),(S68),"linear in the cells, exact: ∇g = (1, −p_t/(1−p_t), 0, 0)",(W) or (S),"(S1,S25)",pmvalsampsize (standardised NB)
+"Risk Difference (demographic parity, equalized odds, equality of opportunity)",difference in a rate between two groups,"(S69,S70)","V = p₁(1−p₁)/w + p₂(1−p₂)/(1−w), w = share in group 1",(W); n = total over both groups,(S3),presize::prec_riskdiff; pwr::pwr.2p.test
+"Paired proportion difference (enhanced detection rate, negative discordance rate)",difference between paired proportions on the same cases,"(S71,S41)",V = p₀₁ + p₁₀ − (p₁₀ − p₀₁)²,(W),(S3),new
+ROUGE-N,n-gram recall between candidate and reference text,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-1,unigram recall,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-2,bigram recall,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-3,trigram recall,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-L,longest-common-subsequence F-measure,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-W,weighted longest common subsequence,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-S,skip-bigram co-occurrence,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+ROUGE-SU,skip-bigram plus unigram co-occurrence,(S72),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+BERTScore,"cosine similarity of contextual token embeddings, matched greedily",(S73),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+METEOR,"unigram precision/recall harmonic mean with stemming, synonymy and a fragmentation penalty",(S74),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Flesch reading ease,206.835 − 1.015(words/sentence) − 84.6(syllables/word),(S75),V = σ² (between-case variance of the per-case score; exact for any distribution) (per document),(T),(S2),new
+Flesch–Kincaid grade level,0.39(words/sentence) + 11.8(syllables/word) − 15.59,(S76),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Gunning fog index,0.4[(words/sentence) + 100(complex words/words)],(S77),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+SMOG index,1.043√(polysyllables × 30/sentences) + 3.1291,(S78),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Automated Readability Index (ARI),4.71(characters/word) + 0.5(words/sentence) − 21.43,(S79),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+FORCAST,20 − (monosyllables per 150 words)/10,(S80),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Levenshtein distance,"minimum insertions, deletions and substitutions between two strings","(S81,S82)",V = σ² (between-case variance of the per-case score; exact for any distribution) (per pair),(T),(S2),new
+Damerau–Levenshtein distance,Levenshtein with adjacent transpositions,(S83),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Hamming distance,number of differing positions between equal-length strings,(S84),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Jaro similarity,match- and transposition-based string similarity,(S85),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Longest Common Subsequence (LCS),length of the longest common subsequence,(S82),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+10. Image quality (reconstruction / denoising) (4)
+Signal-to-Noise Ratio (SNR),per-image SNR,(S86),V = σ² (between-case variance of the per-case score; exact for any distribution) (per image),(T),(S2),new
+Peak Signal-to-Noise Ratio (PSNR),10 log₁₀(MAX²/MSE) per image,(S87),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Contrast-to-Noise Ratio (CNR),per-image CNR,(S86),V = σ² (between-case variance of the per-case score; exact for any distribution),(T),(S2),new
+Structural Similarity Index Measure (SSIM),"luminance × contrast × structure similarity over local windows, averaged",(S88),V = σ² (between-case variance of the per-case score; exact for any distribution) (per image),(T),(S2),new
